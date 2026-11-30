@@ -51,6 +51,8 @@ config.status:
 	./configure --host=$(DEB_HOST_GNU_TYPE) \
 		--build=$(DEB_BUILD_GNU_TYPE) \
 		--prefix=/usr \
+		--sysconfdir=/etc \
+		--disable-manpages \
 		--mandir=\$${prefix}/share/man \
 		--infodir=\$${prefix}/share/info \
 		--enable-pcmcia \
@@ -74,7 +76,6 @@ build-stamp:  config.status
 		(cd build/language/python$$pyvers;\
 		python$$pyvers setup.py build; )\
 	done
-	cd build/doc && (LANG="en_US"; docbook2man linux-gpib.sgml )
 	(cd build/language/perl; \
 	perl Makefile.PL INSTALLDIRS=vendor; \
 	$(MAKE) OPTIMIZE="-O2 -g -Wall" LD_RUN_PATH=)
@@ -122,6 +123,7 @@ install: build
 
 	#Install Perl modules
 	cd build/language/perl && $(MAKE) install DESTDIR=$(CURDIR)/debian/tmp
+	find debian/tmp/usr/lib -name LinuxGpib.so -type f -exec chmod u+w {} +
 	#Documentation for Perl
 	mkdir -p debian/tmp/usr/share/linux-gpib/examples-perl
 	cp build/language/perl/examples/examples/n8ur/* debian/tmp/usr/share/linux-gpib/examples-perl
@@ -131,12 +133,9 @@ install: build
 	cp -a build/language/tcl/examples/* debian/tmp/usr/share/linux-gpib/examples-tcl
 	cp build/language/tcl/README debian/tmp/usr/share/linux-gpib/examples-tcl
 
-	#Install manpage
-	mkdir -p debian/tmp/usr/share/man/man1
-	cp debian/manpages/ibtest.1 debian/tmp/usr/share/man/man1
-	cp debian/manpages/ibterm.1 debian/tmp/usr/share/man/man1
-	mkdir -p debian/tmp/usr/share/man/man8
-	cp build/doc/gpib_config.8 debian/tmp/usr/share/man/man8
+	# Install the man pages included in the upstream release.
+	mkdir -p debian/tmp/usr/share/man
+	cp -a build/doc/man/. debian/tmp/usr/share/man/
 
 	#make modules source
 	mkdir -p debian/tmp/usr/src/modules/gpib
@@ -185,7 +184,7 @@ binary-modules: prep-deb-files
 	#	CFLAGS="$(CFLAGS)" \
 	#	LDFLAGS="-Wl,-z,defs"
 	#cd include && $(MAKE)
-	$(MAKE) KERNEL_DIR=$(KSRC) KVERS=$(KVERS)
+	$(MAKE) LINUX_SRCDIR="$(KSRC)"
 	cp drivers/gpib/*/*.ko debian/$(PKGNAME)/lib/modules/$(KVERS)/gpib
 	dh_installdocs
 	dh_installchangelogs

@@ -7,12 +7,12 @@
 NAME="GENERATOR"
 CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REL="HOME"
-TITLE="	Linux-GPIB 4.3.6
+TITLE="	Linux-GPIB 4.3.7
  Documentation"
 HREF="t1.html"><LINK
 REL="UP"
-TITLE="	'Traditional' API Functions"
-HREF="reference.html#AEN904"><LINK
+TITLE="	Traditional API Functions "
+HREF="traditional-api.html"><LINK
 REL="PREVIOUS"
 TITLE="ibloc"
 HREF="reference-function-ibloc.html"><LINK
@@ -38,7 +38,7 @@ CELLSPACING="0"
 ><TH
 COLSPAN="3"
 ALIGN="center"
->Linux-GPIB 4.3.6
+>Linux-GPIB 4.3.7
  Documentation</TH
 ></TR
 ><TR
@@ -78,7 +78,7 @@ NAME="REFERENCE-FUNCTION-IBONL"
 ><DIV
 CLASS="REFNAMEDIV"
 ><A
-NAME="AEN1883"
+NAME="AEN2227"
 ></A
 ><H2
 >Name</H2
@@ -86,7 +86,7 @@ NAME="AEN1883"
 ><DIV
 CLASS="REFSYNOPSISDIV"
 ><A
-NAME="AEN1886"
+NAME="AEN2230"
 ></A
 ><H2
 >Synopsis</H2
@@ -95,7 +95,7 @@ CLASS="FUNCSYNOPSIS"
 ><P
 ></P
 ><A
-NAME="AEN1887"
+NAME="AEN2231"
 ></A
 ><TABLE
 BORDER="0"
@@ -136,13 +136,13 @@ CLASS="PARAMETER"
 ><DIV
 CLASS="REFSECT1"
 ><A
-NAME="AEN1896"
+NAME="AEN2240"
 ></A
 ><H2
 >	Description
 	</H2
 ><P
->	If the <TT
+>	If the parameter <TT
 CLASS="PARAMETER"
 ><I
 >online</I
@@ -155,10 +155,16 @@ CLASS="PARAMETER"
 >ud</I
 ></TT
 >.  The descriptor cannot be used again after the
-	ibonl() call.
+	ibonl() call. The parameter <TT
+CLASS="PARAMETER"
+><I
+>ud</I
+></TT
+> cannot be a board
+	index (aka minor).
 	</P
 ><P
->	If the <TT
+>	If the parameter <TT
 CLASS="PARAMETER"
 ><I
 >online</I
@@ -175,12 +181,25 @@ HREF="reference-function-ibdev.html"
 HREF="reference-function-ibfind.html"
 >ibfind()</A
 >.
+	The parameter <TT
+CLASS="PARAMETER"
+><I
+>ud</I
+></TT
+> can be a board index
+	(aka minor). The 'default' values are the standard default
+	values as modified by the
+	corresponding <A
+HREF="configuration-gpib-conf.html"
+>gpib.conf</A
+> 
+	interface definition.
 	</P
 ></DIV
 ><DIV
 CLASS="REFSECT1"
 ><A
-NAME="AEN1905"
+NAME="AEN2252"
 ></A
 ><H2
 >	Return value
@@ -242,7 +261,7 @@ WIDTH="34%"
 ALIGN="center"
 VALIGN="top"
 ><A
-HREF="reference.html#AEN904"
+HREF="traditional-api.html"
 ACCESSKEY="U"
 >Up</A
 ></TD

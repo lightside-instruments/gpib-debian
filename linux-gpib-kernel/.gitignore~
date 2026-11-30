@@ -1,0 +1,7 @@
+# Kernel Module Compile Results
+*.mod*
+*.ko
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers

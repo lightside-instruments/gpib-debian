@@ -88,55 +88,19 @@ extern int gpib_yydebug;
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
-/* Token kinds.  */
-#define YYEMPTY -2
-#define YYEOF 0
-#define YYerror 256
-#define YYUNDEF 257
-#define T_INTERFACE 258
-#define T_DEVICE 259
-#define T_NAME 260
-#define T_MINOR 261
-#define T_BASE 262
-#define T_IRQ 263
-#define T_DMA 264
-#define T_PAD 265
-#define T_SAD 266
-#define T_TIMO 267
-#define T_EOSBYTE 268
-#define T_BOARD_TYPE 269
-#define T_PCI_BUS 270
-#define T_PCI_SLOT 271
-#define T_REOS 272
-#define T_BIN 273
-#define T_INIT_S 274
-#define T_DCL 275
-#define T_XEOS 276
-#define T_EOT 277
-#define T_MASTER 278
-#define T_LLO 279
-#define T_EXCL 280
-#define T_INIT_F 281
-#define T_AUTOPOLL 282
-#define T_SYSFS_DEVICE_PATH 283
-#define T_SERIAL_NUMBER 284
-#define T_NUMBER 285
-#define T_STRING 286
-#define T_BOOL 287
-#define T_TIVAL 288
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 121 "ibConfYacc.y"
+#line 171 "ibConfYacc.y"
 
 int  ival;
 char *sval;
 char bval;
 char cval;
 
-#line 140 "./ibConfYacc.h"
+#line 104 "./ibConfYacc.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

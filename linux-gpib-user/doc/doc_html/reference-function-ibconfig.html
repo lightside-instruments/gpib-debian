@@ -7,12 +7,12 @@
 NAME="GENERATOR"
 CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REL="HOME"
-TITLE="	Linux-GPIB 4.3.6
+TITLE="	Linux-GPIB 4.3.7
  Documentation"
 HREF="t1.html"><LINK
 REL="UP"
-TITLE="	'Traditional' API Functions"
-HREF="reference.html#AEN904"><LINK
+TITLE="	Traditional API Functions "
+HREF="traditional-api.html"><LINK
 REL="PREVIOUS"
 TITLE="ibcmda"
 HREF="reference-function-ibcmda.html"><LINK
@@ -38,7 +38,7 @@ CELLSPACING="0"
 ><TH
 COLSPAN="3"
 ALIGN="center"
->Linux-GPIB 4.3.6
+>Linux-GPIB 4.3.7
  Documentation</TH
 ></TR
 ><TR
@@ -78,7 +78,7 @@ NAME="REFERENCE-FUNCTION-IBCONFIG"
 ><DIV
 CLASS="REFNAMEDIV"
 ><A
-NAME="AEN1259"
+NAME="AEN1603"
 ></A
 ><H2
 >Name</H2
@@ -86,7 +86,7 @@ NAME="AEN1259"
 ><DIV
 CLASS="REFSYNOPSISDIV"
 ><A
-NAME="AEN1262"
+NAME="AEN1606"
 ></A
 ><H2
 >Synopsis</H2
@@ -95,7 +95,7 @@ CLASS="FUNCSYNOPSIS"
 ><P
 ></P
 ><A
-NAME="AEN1263"
+NAME="AEN1607"
 ></A
 ><TABLE
 BORDER="0"
@@ -141,7 +141,7 @@ CLASS="PARAMETER"
 ><DIV
 CLASS="REFSECT1"
 ><A
-NAME="AEN1274"
+NAME="AEN1618"
 ></A
 ><H2
 >	Description
@@ -177,7 +177,7 @@ HREF="reference-function-ibask.html"
 >	<DIV
 CLASS="TABLE"
 ><A
-NAME="AEN1282"
+NAME="AEN1626"
 ></A
 ><P
 ><B
@@ -284,7 +284,11 @@ HREF="reference-function-ibppc.html"
 ><TD
 >0x6</TD
 ><TD
->Useless, included for compatibility only.</TD
+>Not implemented, included for compatibility only. Device ibrd*
+	and ibwrt* calls always re-address. To avoid re-addressing
+	use an initial device read or write followed by board read or
+	writes to the controlling minor, ensuring no other intervening
+	device access occurs. </TD
 ><TD
 >device</TD
 ></TR
@@ -329,11 +333,12 @@ HREF="reference-function-ibrsc.html"
 ><TD
 >0xb</TD
 ><TD
->If setting is nonzero then board asserts REN line.  Otherwise
-	REN is unasserted.  Same as
+>If setting is nonzero then board asserts REN when
+	  it becomes sytem controller otherwise REN is not asserted.
+	  It is nonzero by default. See
 	<A
-HREF="reference-function-ibsre.html"
->ibsre()</A
+HREF="reference-function-ibrsc.html"
+>ibrsc()</A
 >.
 	</TD
 ><TD
@@ -553,8 +558,7 @@ HREF="reference-function-ibtmo.html"
 >0x1b</TD
 ><TD
 >If setting is nonzero then UNT (untalk) and UNL (unlisten) commands
-	are automatically sent after a completed io operation using this descriptor.
-	This option is off by default.</TD
+	are automatically sent after a completed ibrd* or ibwrt* operation using this descriptor.</TD
 ><TD
 >device</TD
 ></TR
@@ -634,7 +638,7 @@ HREF="reference-function-ibbna.html"
 ><DIV
 CLASS="REFSECT1"
 ><A
-NAME="AEN1455"
+NAME="AEN1799"
 ></A
 ><H2
 >	Return value
@@ -696,7 +700,7 @@ WIDTH="34%"
 ALIGN="center"
 VALIGN="top"
 ><A
-HREF="reference.html#AEN904"
+HREF="traditional-api.html"
 ACCESSKEY="U"
 >Up</A
 ></TD

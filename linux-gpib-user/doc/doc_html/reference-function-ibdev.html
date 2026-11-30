@@ -7,12 +7,12 @@
 NAME="GENERATOR"
 CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REL="HOME"
-TITLE="	Linux-GPIB 4.3.6
+TITLE="	Linux-GPIB 4.3.7
  Documentation"
 HREF="t1.html"><LINK
 REL="UP"
-TITLE="	'Traditional' API Functions"
-HREF="reference.html#AEN904"><LINK
+TITLE="	Traditional API Functions "
+HREF="traditional-api.html"><LINK
 REL="PREVIOUS"
 TITLE="ibconfig"
 HREF="reference-function-ibconfig.html"><LINK
@@ -38,7 +38,7 @@ CELLSPACING="0"
 ><TH
 COLSPAN="3"
 ALIGN="center"
->Linux-GPIB 4.3.6
+>Linux-GPIB 4.3.7
  Documentation</TH
 ></TR
 ><TR
@@ -78,7 +78,7 @@ NAME="REFERENCE-FUNCTION-IBDEV"
 ><DIV
 CLASS="REFNAMEDIV"
 ><A
-NAME="AEN1463"
+NAME="AEN1807"
 ></A
 ><H2
 >Name</H2
@@ -86,7 +86,7 @@ NAME="AEN1463"
 ><DIV
 CLASS="REFSYNOPSISDIV"
 ><A
-NAME="AEN1466"
+NAME="AEN1810"
 ></A
 ><H2
 >Synopsis</H2
@@ -95,7 +95,7 @@ CLASS="FUNCSYNOPSIS"
 ><P
 ></P
 ><A
-NAME="AEN1467"
+NAME="AEN1811"
 ></A
 ><TABLE
 BORDER="0"
@@ -156,7 +156,7 @@ CLASS="PARAMETER"
 ><DIV
 CLASS="REFSECT1"
 ><A
-NAME="AEN1484"
+NAME="AEN1828"
 ></A
 ><H2
 >	Description
@@ -219,13 +219,15 @@ CLASS="PARAMETER"
 	reception should terminate reads (see <A
 HREF="reference-function-ibeos.html"
 >	ibeos()</A
->).
+>).  To suppress error messages printed to stderr
+	by ibdev() set the environment variable IB_NO_ERROR before
+	calling	the routine.
 	</P
 ></DIV
 ><DIV
 CLASS="REFSECT1"
 ><A
-NAME="AEN1498"
+NAME="AEN1842"
 ></A
 ><H2
 >	Return value
@@ -284,7 +286,7 @@ WIDTH="34%"
 ALIGN="center"
 VALIGN="top"
 ><A
-HREF="reference.html#AEN904"
+HREF="traditional-api.html"
 ACCESSKEY="U"
 >Up</A
 ></TD

@@ -1,3 +1,15 @@
+gpib (4.3.7-lsi1) trixie; urgency=medium
+
+  * Update to upstream Linux-GPIB 4.3.7.
+  * Drop the GPIO driver backport. Upstream supports the gpib4pi pin maps
+    and uses GPIO descriptors without a gpio_offset module parameter.
+  * Pass the module-assistant kernel header path to upstream Kbuild.
+  * Install the upstream man pages and configure the tools to read
+    /etc/gpib.conf, where the package installs its configuration.
+  * Make the staged Perl extension writable for rootless stripping.
+
+ -- Vladimir Vassilev <vladimir@lightside-instruments.com>  Mon, 30 Nov 2026 14:37:36 +0100
+
 gpib (4.3.6-lsi8) trixie; urgency=medium
 
   * Removed libtcl8.6-gpib due to failing compilation
